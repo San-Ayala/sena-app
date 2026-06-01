@@ -1,0 +1,134 @@
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 992px){
+
+    .hero{
+        gap:2rem;
+        padding:3rem 5%;
+    }
+
+    .hero-titulo{
+        font-size:3rem;
+    }
+
+    .footer-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:30px;
+    }
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 768px){
+
+    /* HERO */
+
+    .hero{
+        flex-direction:column-reverse;
+        text-align:center;
+        min-height:auto;
+        padding:3rem 5%;
+    }
+
+    .hero-titulo{
+        font-size:2.4rem;
+    }
+
+    .hero-desc{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .hero-botones{
+        justify-content:center;
+    }
+
+    /* CURSOS */
+
+    .grid-cursos{
+        grid-template-columns:1fr;
+    }
+
+    /* INSTRUCTOR */
+
+    .instructor{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .instructor-card{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .avatar{
+        width:180px;
+        height:180px;
+        font-size:4rem;
+    }
+
+    .stats{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    /* FOOTER */
+
+    .footer-grid{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .footer-inferior{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .footer-redes{
+        justify-content:center;
+    }
+}
+
+/* =========================
+   MÓVILES PEQUEÑOS
+========================= */
+
+@media (max-width: 480px){
+
+    .hero-titulo{
+        font-size:2rem;
+    }
+
+    .section-title{
+        font-size:1.8rem;
+    }
+
+    .btn{
+        width:100%;
+        text-align:center;
+    }
+
+    .card-curso{
+        padding:20px;
+    }
+}
+
+@media(max-width:768px){
+
+    .registro-grid{
+        grid-template-columns:1fr;
+    }
+
+    .registro-doble{
+        grid-template-columns:1fr;
+    }
+
+    .registro-info{
+        text-align:center;
+    }
+
+}

@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SenaApp - Academia de Formación</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --azul:#377DFF;
+    --azul-noche:#1D2B53;
+    --gris:#6B7280;
+    --fondo:#F5F7FB;
+    --blanco:#FFFFFF;
+    --texto:#222;
+    --radio:12px;
+    --sombra:0 8px 25px rgba(0,0,0,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    color:var(--texto);
+    line-height:1.6;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:sticky;
+    top:0;
+    background:#fff;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.nav-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 0;
+}
+
+.logo{
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--azul);
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--texto);
+    font-weight:500;
+}
+
+.nav-links a:hover{
+    color:var(--azul);
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 24px;
+    border-radius:8px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:var(--azul);
+    color:white;
+}
+
+.btn-primary:hover{
+    transform:translateY(-2px);
+}
+
+/* HERO */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+    padding:60px 0;
+}
+
+.hero-content{
+    flex:1;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    color:var(--azul-noche);
+    line-height:1.2;
+}
+
+.hero-content span{
+    color:var(--azul);
+}
+
+.hero-content p{
+    margin:20px 0;
+    color:var(--gris);
+}
+
+.hero-image{
+    flex:1;
+    text-align:center;
+}
+
+.hero-image img{
+    max-width:100%;
+}
+
+/* SECCIONES */
+
+section{
+    padding:80px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+    color:var(--azul-noche);
+    font-size:2.2rem;
+}
+
+/* CURSOS */
+
+.grid-cursos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:var(--radio);
+    overflow:hidden;
+    box-shadow:var(--sombra);
+}
+
+.card-top{
+    height:180px;
+}
+
+.card-top.web{
+    background:#377DFF;
+}
+
+.card-top.js{
+    background:#00C9A7;
+}
+
+.card-body{
+    padding:25px;
+}
+
+.card-body h3{
+    margin:10px 0;
+}
+
+.card-body p{
+    color:var(--gris);
+}
+
+.meta{
+    color:var(--azul);
+    font-size:.9rem;
+    font-weight:600;
+}
+
+/* RESUMEN */
+
+.resumen-box{
+    background:var(--fondo);
+    padding:30px;
+    border-left:5px solid var(--azul);
+    border-radius:var(--radio);
+}
+
+.resumen-box ul{
+    padding-left:20px;
+    margin-top:20px;
+}
+
+.resumen-box li{
+    margin-bottom:12px;
+}
+
+/* INSTRUCTOR */
+
+.instructor{
+    display:flex;
+    align-items:center;
+    gap:50px;
+}
+
+.avatar{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    background:#E7EAF3;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:5rem;
+}
+
+.info h3{
+    color:var(--azul-noche);
+    font-size:2rem;
+}
+
+.cargo{
+    color:var(--azul);
+    font-weight:600;
+    margin:10px 0;
+}
+
+.stats{
+    margin-top:20px;
+    display:flex;
+    gap:30px;
+}
+
+.stat h4{
+    color:var(--azul);
+    font-size:1.6rem;
+}
+
+/* CURSOS PREMIUM */
+
+.grid-cursos-premium{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.curso-card-premium{
+    background:white;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--sombra);
+}
+
+.curso-banner{
+    height:180px;
+}
+
+.python{
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+}
+
+.diseño{
+    background:linear-gradient(135deg,#2c3e50,#3498db);
+}
+
+.web{
+    background:linear-gradient(135deg,#2196f3,#00bcd4);
+}
+
+.badge-curso{
+    position:absolute;
+    margin:20px;
+    background:#00C9A7;
+    color:white;
+    padding:6px 12px;
+    border-radius:20px;
+}
+
+.destacado{
+    background:#377DFF;
+}
+
+.curso-body-premium{
+    padding:25px;
+}
+
+.curso-footer{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.precio-anterior{
+    display:block;
+    text-decoration:line-through;
+    color:gray;
+}
+
+.precio-actual{
+    font-size:1.3rem;
+    font-weight:700;
+}
+
+.btn-preview{
+    background:#377DFF20;
+    color:#377DFF;
+    padding:10px 15px;
+    border-radius:8px;
+    text-decoration:none;
+}
+ 
+/* REGISTRO */
+
+.registro-senaapp{
+    background:#fff;
+}
+
+.registro-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.registro-lista{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.check{
+    color:#377DFF;
+    font-weight:bold;
+}
+
+.registro-card{
+    background:white;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--sombra);
+}
+
+.registro-header{
+    background:#377DFF;
+    color:white;
+    padding:25px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.registro-form{
+    padding:30px;
+}
+
+.registro-doble{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.campo{
+    margin-bottom:15px;
+}
+
+.input-control{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.btn-registro{
+    width:100%;
+    padding:14px;
+    background:#377DFF;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+
+.footer{
+    background:var(--azul-noche);
+    color:white;
+    padding:50px 0;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+}
+
+.footer h4{
+    margin-bottom:15px;
+}
+
+.footer p,
+.footer li{
+    opacity:.8;
+}
+
+.footer ul{
+    list-style:none;
+}
+
+.footer-copy{
+    text-align:center;
+    margin-top:40px;
+    border-top:1px solid rgba(255,255,255,.2);
+    padding-top:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+     .hero{
+        flex-direction:column-reverse;
+        text-align:center;
+    }
+
+    .hero-content h1{
+        font-size:2.5rem;
+    }
+
+    .instructor{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .stats{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .nav-links{
+        gap:15px;
+        font-size:.9rem;
+    }
+
+    /* PEGA AQUÍ ESTO */
+
+    .grid-cursos-premium{
+        grid-template-columns:1fr;
+    }
+
+    .registro-grid{
+        grid-template-columns:1fr;
+    }
+
+    .registro-doble{
+        grid-template-columns:1fr;
+    }
+
+
+.hero{
+    flex-direction:column-reverse;
+    text-align:center;
+}
+
+.hero-content h1{
+    font-size:2.5rem;
+}
+
+.instructor{
+    flex-direction:column;
+    text-align:center;
+}
+
+.stats{
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.nav-links{
+    gap:15px;
+    font-size:.9rem;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-container">
+        <div class="logo">SenaApp</div>
+
+        <nav class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#cursos">Cursos</a>
+            <a href="#resumen">Resumen</a>
+            <a href="#instructor">Instructor</a>
+        </nav>
+
+        <a href="#cursos" class="btn btn-primary">Comenzar</a>
+    </div>
+</header>
+
+<section id="inicio">
+    <div class="container hero">
+
+        <div class="hero-content">
+            <h1>
+                Desbloquea tu
+                <span>Futuro.</span>
+            </h1>
+
+            <p>
+                Con nuestra plataforma puedes medir tus habilidades,
+                crecer profesionalmente y mantenerte actualizado
+                en tecnologías modernas.
+            </p>
+
+            <a href="#cursos" class="btn btn-primary">
+                Prueba Gratis
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <img src="Captura de pantalla 2026-05-31 173503.png" alt="Estudiante">
+        </div>
+
+    </div>
+</section>
+
+<section class="registro-senaapp">
+
+    <div class="container">
+
+        <div class="registro-grid">
+
+            <div class="registro-info">
+
+                <h2>
+                    Miles de aprendices ya están construyendo su futuro con SenaApp.
+                </h2>
+
+                <p>
+                    Accede a cursos de programación, diseño web,
+                    tecnologías digitales y formación profesional
+                    con instructores especializados.
+                </p>
+
+                <div class="registro-lista">
+
+                    <div class="registro-item">
+                        <span class="check">✓</span>
+                        <span>Acceso ilimitado a cursos destacados.</span>
+                    </div>
+
+                    <div class="registro-item">
+                        <span class="check">✓</span>
+                        <span>Contenido actualizado constantemente.</span>
+                    </div>
+
+                    <div class="registro-item">
+                        <span class="check">✓</span>
+                        <span>
+                            Certificados y seguimiento de progreso.
+                            <span class="badge-beta">
+                                Nuevo
+                            </span>
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="registro-card">
+
+                <div class="registro-header">
+
+                    <span>
+                        Comienza gratis durante 7 días
+                    </span>
+
+                    <span class="registro-badge">
+                        Sin costo inicial
+                    </span>
+
+                </div>
+
+                <form class="registro-form">
+
+                    <div class="registro-doble">
+
+                        <div class="campo">
+                            <label>Nombre</label>
+                            <input
+                                type="text"
+                                placeholder="Tu nombre"
+                                class="input-control">
+                        </div>
+
+                        <div class="campo">
+                            <label>Apellido</label>
+                            <input
+                                type="text"
+                                placeholder="Tu apellido"
+                                class="input-control">
+                        </div>
+
+                    </div>
+
+                    <div class="campo">
+                        <label>Correo electrónico</label>
+                        <input
+                            type="email"
+                            placeholder="correo@ejemplo.com"
+                            class="input-control">
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn-registro">
+                        Registrarme Ahora
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="resumen">
+    <div class="container">
+
+        <h2 class="section-title">
+            Resumen del Curso
+        </h2>
+
+        <div class="resumen-box">
+
+            <h3>Maquetación Web Profesional</h3>
+
+            <ul>
+                <li>Paso 1: Estructura del proyecto y GitHub.</li>
+                <li>Paso 2: Variables CSS y Reset.</li>
+                <li>Paso 3: Navbar dinámica con JavaScript.</li>
+                <li>Paso 4: Estructura HTML.</li>
+                <li>Paso 5: Hero Section profesional.</li>
+                <li>Paso 6: Diseño Responsive.</li>
+                <li>Paso 7: CSS Grid y Flexbox.</li>
+                <li>Paso 8: Publicación en GitHub Pages.</li>
+            </ul>
+
+        </div>
+
+    </div>
+</section>
+
+<section id="instructor">
+    <div class="container">
+
+        <h2 class="section-title">
+            Perfil del Instructor
+        </h2>
+
+        <div class="instructor">
+
+            <div class="avatar">
+                👨‍🏫
+            </div>
+
+            <div class="info">
+
+                <h3>Instructor Senior</h3>
+
+                <p class="cargo">
+                    Diseñador & Desarrollador Full Stack
+                </p>
+
+                <p>
+                    Especialista en desarrollo web moderno,
+                    sistemas responsivos, UX/UI y tecnologías
+                    frontend y backend.
+                </p>
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <h4>5+</h4>
+                        <p>Años</p>
+                    </div>
+
+                    <div class="stat">
+                        <h4>120+</h4>
+                        <p>Proyectos</p>
+                    </div>
+
+                    <div class="stat">
+                        <h4>800+</h4>
+                        <p>Estudiantes</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<section class="registro-senaapp">
+
+    <div class="container">
+
+        <div class="registro-grid">
+
+            <div class="registro-info">
+
+                <h2>
+                    Miles de aprendices ya están construyendo su futuro.
+                </h2>
+
+                <p>
+                    Accede a cursos de programación, diseño web,
+                    tecnologías digitales y formación profesional.
+                </p>
+
+                <div class="registro-lista">
+
+                    <div class="registro-item">
+                        <span class="check">✓</span>
+                        <span>Acceso ilimitado a cursos.</span>
+                    </div>
+
+                    <div class="registro-item">
+                        <span class="check">✓</span>
+                        <span>Contenido actualizado.</span>
+                    </div>
+
+                    <div class="registro-item">
+                        <span class="check">✓</span>
+                        <span>
+                            Certificados digitales
+                            <span class="badge-beta">Nuevo</span>
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="registro-card">
+
+                <div class="registro-header">
+                    <span>Comienza gratis</span>
+                    <span class="registro-badge">
+                        Sin costo inicial
+                    </span>
+                </div>
+
+                <form class="registro-form">
+
+                    <div class="registro-doble">
+
+                        <div class="campo">
+                            <label>Nombre</label>
+                            <input type="text" class="input-control">
+                        </div>
+
+                        <div class="campo">
+                            <label>Apellido</label>
+                            <input type="text" class="input-control">
+                        </div>
+
+                    </div>
+
+                    <div class="campo">
+                        <label>Correo</label>
+                        <input type="email" class="input-control">
+                    </div>
+
+                    <button class="btn-registro">
+                        Registrarme Ahora
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h4>SenaApp</h4>
+                <p>Academia de formación tecnológica.</p>
+            </div>
+
+            <div>
+                <h4>Empresa</h4>
+                <ul>
+                    <li>Acerca de</li>
+                    <li>Carreras</li>
+                    <li>Blog</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Documentación</h4>
+                <ul>
+                    <li>Soporte</li>
+                    <li>API</li>
+                    <li>Ayuda</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-copy">
+            © 2026 SenaApp. Todos los derechos reservados.
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
